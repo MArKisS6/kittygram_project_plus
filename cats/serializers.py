@@ -4,7 +4,14 @@ from rest_framework import serializers
 from .models import Cat, Owner, Achievement, AchievementCat, CHOICES
 
 
-# Сериализатор владельца.
+class CatListSerializer(serializers.ModelSerializer):
+    color = serializers.ChoiceField(choices=CHOICES)
+    
+    class Meta:
+        model = Cat
+        fields = ('id', 'name', 'color')
+
+ж# Сериализатор владельца.
 # Был потерян при редактировании файла — возвращаем на место,
 # иначе views.py не сможет его импортировать.
 class OwnerSerializer(serializers.ModelSerializer):
