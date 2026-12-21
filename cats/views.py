@@ -1,5 +1,6 @@
 # cats/views.py
 from rest_framework import viewsets, mixins
+from rest_framework.decorators import action
 
 from .models import Cat, Owner
 from .serializers import CatSerializer, OwnerSerializer
