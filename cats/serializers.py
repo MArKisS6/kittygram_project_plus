@@ -11,7 +11,7 @@ class CatListSerializer(serializers.ModelSerializer):
         model = Cat
         fields = ('id', 'name', 'color')
 
-ж# Сериализатор владельца.
+# Сериализатор владельца.
 # Был потерян при редактировании файла — возвращаем на место,
 # иначе views.py не сможет его импортировать.
 class OwnerSerializer(serializers.ModelSerializer):
