@@ -15,6 +15,13 @@ class CatViewSet(viewsets.ModelViewSet):
         # и разрешим работу со списком объектов
         serializer = self.get_serializer(cats, many=True)
         return Response(serializer.data)
+    def get_serializer_class(self):
+        # Если запрошенное действие (action) — получение списка объектов ('list')
+        if self.action == 'list':
+            # ...то применяем CatListSerializer
+            return CatListSerializer
+        # А если запрошенное действие — не 'list', применяем CatSerializer
+        return CatSerializer 
 
 class OwnerViewSet(viewsets.ModelViewSet):
     queryset = Owner.objects.all()
